@@ -1,0 +1,54 @@
+---
+/**
+ * GovernanceBadge Component
+ *
+ * Displays AI Governance badge with quality validation metrics
+ */
+import { Shield } from '@lucide/astro';
+import '../styles/glass-library.css';
+import '../styles/sustainability-badge.css';
+---
+
+<div class="glass-liquid-panel sustainability-badge">
+  <div class="bloom"></div>
+  <div class="panel-content">
+    <div class="badge-header">
+      <Shield size={48} stroke-width="1.5" />
+      <h3>Keep AI Agents Aligned</h3>
+    </div>
+
+    <p class="badge-description">
+      Modern AI agents are powerful but can drift from your standards.
+      Cortex TMS validates that governance docs stay <strong>current and well-structured</strong>—preventing
+      stale documentation from misleading AI.
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">Fresh</p>
+        <p class="stat-label">STALENESS DETECTION</p>
+        <p class="stat-detail">Catches outdated docs</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-value">CI/CD</p>
+        <p class="stat-label">AUTOMATED CHECKS</p>
+        <p class="stat-detail">Validation in GitHub Actions</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-value">Patterns</p>
+        <p class="stat-label">CONSISTENCY</p>
+        <p class="stat-detail">AI follows YOUR standards</p>
+      </div>
+    </div>
+
+    <div class="badge-footer">
+      <p>
+        <strong>Why this matters:</strong>
+        As AI gets more autonomous, governance becomes critical. Cortex validates
+        documentation health—structure, freshness, completeness—so AI always has accurate context.
+      </p>
+    </div>
+  </div>
+</div>
