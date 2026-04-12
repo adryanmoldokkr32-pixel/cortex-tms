@@ -1,0 +1,67 @@
+/**
+ * Guardian Showcase — layout and card-1 (description) styles only.
+ * Terminal chrome is handled by TerminalWindow / terminal-window.css.
+ */
+
+.guardian-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+  align-items: start;
+}
+
+.guardian-icon {
+  color: var(--sl-color-accent);
+  margin-bottom: 1rem;
+}
+
+.guardian-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sl-color-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.guardian-subtitle {
+  font-size: 1.125rem;
+  color: var(--sl-color-gray-2);
+  margin: 0 0 1.5rem 0;
+}
+
+.guardian-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sl-color-gray-2);
+}
+
+.feature-item svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.guardian-link {
+  color: var(--sl-color-accent);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  transition: opacity 0.2s ease;
+}
+
+.guardian-link:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 968px) {
+  .guardian-showcase {
+    grid-template-columns: 1fr;
+  }
+}
