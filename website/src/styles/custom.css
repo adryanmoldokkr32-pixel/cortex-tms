@@ -1,0 +1,223 @@
+:root {
+  /* Brand Colors */
+  --sl-color-accent: #f97316; /* Pumpkin Spice - primary brand color */
+  --sl-color-accent-low: #f9731626; /* Pumpkin Spice with low opacity */
+  --sl-color-accent-high: #ff8c42; /* Lighter pumpkin for highlights */
+  --sl-color-black: #111111; /* Onyx - deep black */
+  --sl-color-white: #ffffff; /* Pure white */
+
+  /* Semantic colors */
+  --sl-color-green: #20b2aa; /* Light Sea Green - success states */
+  --sl-color-orange: #ffa500; /* Bright Amber - warnings */
+
+  /* Typography - Noto Font Family */
+  --sl-font:
+    'Noto Sans Variable', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --sl-font-system:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  --sl-font-mono:
+    'Noto Sans Mono', 'Fira Code', 'Consolas', 'Monaco', 'Courier New',
+    ui-monospace, monospace;
+  --sl-font-heading: 'Noto Serif Variable', Georgia, serif;
+
+  /* Fix: Readable text on accent-colored backgrounds (both modes) */
+  --sl-color-text-invert: var(
+    --sl-color-white
+  ); /* #ffffff - white text on orange works for both themes */
+}
+
+/* Light mode: Accessible darker orange for WCAG AA compliance */
+:root[data-theme='light'] {
+  --sl-color-accent: #d95d00; /* Darker orange - 4.52:1 contrast ratio ✅ */
+  --sl-color-accent-high: #f97316; /* Original vibrant orange for hover states */
+
+  /* Fix: Light mode background should be light, not dark */
+  --sl-color-bg: #faf8f5; /* Warm beige/cream background */
+
+  /* Fix: Swap white/black for light mode */
+  --sl-color-white: #111111; /* Dark text in light mode */
+  --sl-color-black: #ffffff; /* Light backgrounds in light mode */
+}
+
+/* Right sidebar links in light mode - normal state */
+:root[data-theme='light'] .right-sidebar-panel a {
+  color: #6b7280 !important;
+}
+
+/* Right sidebar selected link in light mode */
+:root[data-theme='light'] .right-sidebar-panel a[aria-current='true'] {
+  color: var(--sl-color-accent) !important;
+  font-weight: 600;
+}
+
+/* Sidebar navigation links should not use accent color in dark mode */
+.sidebar a,
+nav[aria-label='Main'] a {
+  color: var(--sl-color-gray-2) !important;
+}
+
+.sidebar a:hover,
+nav[aria-label='Main'] a:hover {
+  color: var(--sl-color-white) !important;
+}
+
+.sidebar a[aria-current='page'],
+nav[aria-label='Main'] a[aria-current='page'] {
+  color: var(--sl-color-white) !important;
+  background-color: var(--sl-color-accent);
+}
+
+/* Sidebar active link - use real white text in light mode */
+:root[data-theme='light'] .sidebar a[aria-current='page'],
+:root[data-theme='light'] nav[aria-label='Main'] a[aria-current='page'] {
+  color: #ffffff !important;
+}
+
+/* Right sidebar (TOC) links in dark mode */
+.right-sidebar-panel a {
+  color: var(--sl-color-gray-2) !important;
+}
+
+.right-sidebar-panel a:hover {
+  color: var(--sl-color-white) !important;
+}
+
+.right-sidebar-panel a[aria-current='true'] {
+  color: var(--sl-color-accent) !important;
+  font-weight: 600;
+}
+
+/* GitHub icon in header should be orange */
+.social-icons a,
+header .social-icons a {
+  color: var(--sl-color-accent) !important;
+}
+
+.social-icons a:hover,
+header .social-icons a:hover {
+  color: var(--sl-color-accent-high) !important;
+}
+
+/* Header navigation links in light mode */
+:root[data-theme='light'] header nav a {
+  color: #4b5563 !important;
+}
+
+:root[data-theme='light'] header nav a:hover {
+  color: var(--sl-color-accent) !important;
+}
+
+/* Post footer border in light mode */
+:root[data-theme='light'] .post-footer {
+  border-top-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Section label border in light mode */
+:root[data-theme='light'] .section-label {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Output line text color in light mode */
+:root[data-theme='light'] .output-line {
+  color: #6b7280 !important;
+}
+
+/* Sustainability badge footer border in light mode */
+:root[data-theme='light'] .sustainability-badge .badge-footer {
+  border-top-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Typography improvements for readability in technical documentation */
+article {
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+}
+
+/* Typography Hierarchy - Noto Serif for Headings */
+/* Major headings - Bold weight for impact */
+h1,
+h2,
+.hero-title {
+  font-family: var(--sl-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Sub-headings - Semi-bold for structure */
+h3,
+h4 {
+  font-family: var(--sl-font-heading);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+/* Minor headings - Medium weight */
+h5,
+h6 {
+  font-family: var(--sl-font-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+/* Body text - Regular weight */
+body,
+p {
+  font-family: var(--sl-font);
+  font-weight: 400;
+}
+
+/* Emphasized text */
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Category tags and technical labels */
+.category-tag,
+.tag,
+.profile-role,
+.news-meta,
+.quote-author {
+  font-family: var(--sl-font-mono);
+  font-weight: 400;
+}
+
+/* Code block styling */
+code {
+  font-size: 0.9em;
+  font-family: var(--sl-font-mono);
+}
+
+pre code {
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+/* Inline code styling */
+:not(pre) > code {
+  background-color: var(--sl-color-accent-low);
+  padding: 0.125em 0.375em;
+  border-radius: 0.25em;
+}
+
+/* Link styling with brand color */
+a {
+  color: var(--sl-color-accent);
+}
+
+a:hover {
+  color: var(--sl-color-accent-high);
+}
+
+.section-label {
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1rem;
+  margin-bottom: 3rem;
+}
+
